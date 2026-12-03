@@ -69,6 +69,19 @@ export default function AdminDashboardPage() {
           Ir a Juegos
         </Link>
       </div>
+
+      <div className="mt-4 bg-surface border border-white/10 rounded-xl p-6">
+        <h2 className="font-medium mb-2">Pedidos</h2>
+        <p className="text-text-secondary text-sm mb-4">
+          Mira las ventas por QR, escribe a tus clientes y marca cada pedido como entregado.
+        </p>
+        <Link
+          to="/admin/pedidos"
+          className="inline-flex items-center bg-neon-green text-bg font-semibold rounded-lg px-4 py-2 text-sm hover:brightness-110 transition"
+        >
+          Ir a Pedidos
+        </Link>
+      </div>
     </AdminLayout>
   )
 }

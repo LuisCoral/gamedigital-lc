@@ -224,6 +224,7 @@ export default function ProductDetails() {
         onClose={() => setCartOpen(false)}
         onUpdateQuantity={cart.updateQuantity}
         onRemove={cart.removeItem}
+        onClear={cart.clearCart}
       />
     </div>
   )

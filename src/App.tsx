@@ -5,6 +5,7 @@ import ProductDetails from './pages/ProductDetails'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AdminProductsPage from './pages/AdminProductsPage'
+import AdminOrdersPage from './pages/AdminOrdersPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
@@ -31,6 +32,14 @@ function App() {
         element={
           <ProtectedRoute>
             <AdminProductsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/pedidos"
+        element={
+          <ProtectedRoute>
+            <AdminOrdersPage />
           </ProtectedRoute>
         }
       />

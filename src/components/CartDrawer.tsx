@@ -1,4 +1,7 @@
-import { X, Plus, Minus, Trash2, MessageCircle, ShoppingCart } from 'lucide-react'
+import { useState } from 'react'
+import { X, Plus, Minus, Trash2, MessageCircle, ShoppingCart, QrCode } from 'lucide-react'
+import { STORE_CONFIG } from '../config/store'
+import QrCheckout from './QrCheckout'
 import type { AccountType } from '../lib/types'
 import { type CartItem, getUnitPrice } from '../hooks/useCart'
 import { formatPrice } from '../utils/formatPrice'
@@ -11,6 +14,7 @@ interface CartDrawerProps {
   onClose: () => void
   onUpdateQuantity: (productId: string, accountType: AccountType, quantity: number) => void
   onRemove: (productId: string, accountType: AccountType) => void
+  onClear: () => void
 }
 
 const ACCOUNT_LABEL: Record<AccountType, string> = {
@@ -25,7 +29,9 @@ export default function CartDrawer({
   onClose,
   onUpdateQuantity,
   onRemove,
+  onClear,
 }: CartDrawerProps) {
+  const [qrOpen, setQrOpen] = useState(false)
   if (!open) return null
 
   const whatsappLink =
@@ -124,21 +130,40 @@ export default function CartDrawer({
               <span className="text-text-secondary text-sm">Total aproximado</span>
               <span className="text-lg font-display font-bold">{formatPrice(total)}</span>
             </div>
+            {STORE_CONFIG.qrPayment.enabled && (
+              <button
+                onClick={() => setQrOpen(true)}
+                className="w-full flex items-center justify-center gap-2 bg-neon-green text-bg font-semibold rounded-full py-3 text-sm hover:brightness-110 transition mb-2.5"
+              >
+                <QrCode className="w-4 h-4" />
+                Pagar con QR (Nequi, Daviplata o banco)
+              </button>
+            )}
             <a
               href={whatsappLink ?? '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-neon-green text-bg font-semibold rounded-full py-3 text-sm hover:brightness-110 transition"
+              className={`flex items-center justify-center gap-2 font-semibold rounded-full py-3 text-sm hover:brightness-110 transition ${
+                STORE_CONFIG.qrPayment.enabled
+                  ? 'border border-neon-green/60 text-neon-green'
+                  : 'bg-neon-green text-bg'
+              }`}
             >
               <MessageCircle className="w-4 h-4" />
               Finalizar por WhatsApp
             </a>
             <p className="text-[11px] text-text-secondary text-center mt-3">
-              Se abrirá WhatsApp con tu pedido. El pago y la entrega se coordinan directamente con la tienda.
+              {STORE_CONFIG.qrPayment.enabled
+                ? 'Con el QR pagas al instante y te confirmamos por correo. O compra por WhatsApp y coordina con la tienda.'
+                : 'Se abrirá WhatsApp con tu pedido. El pago y la entrega se coordinan directamente con la tienda.'}
             </p>
           </div>
         )}
       </div>
+
+      {qrOpen && (
+        <QrCheckout items={items} onClose={() => setQrOpen(false)} onDone={onClear} />
+      )}
     </div>
   )
 }

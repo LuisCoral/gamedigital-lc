@@ -234,6 +234,7 @@ export default function Home() {
         onClose={() => setCartOpen(false)}
         onUpdateQuantity={cart.updateQuantity}
         onRemove={cart.removeItem}
+        onClear={cart.clearCart}
       />
     </div>
   )
