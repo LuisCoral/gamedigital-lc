@@ -57,3 +57,73 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .promo-marquee, .promo-shine, .promo-pulse, .promo-glow, .xmas-lights { animation: none; }
 }
+/* ===== Banner de Navidad ===== */
+.xmas-banner {
+  position: relative; overflow: hidden; border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,.10);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 22px 12px 12px 18px; min-height: 150px;
+  background:
+    radial-gradient(60% 130% at 88% 65%, rgba(57,255,136,.20), transparent 62%),
+    radial-gradient(45% 90% at 8% 0%, rgba(0,245,255,.10), transparent 70%),
+    linear-gradient(110deg, #03130b 0%, #062619 50%, #0a1b2b 100%);
+}
+@media (min-width: 640px) { .xmas-banner { padding: 24px 28px 14px 32px; min-height: 196px; } }
+.xmas-banner .xmas-lights { position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 3; }
+.xcontent { position: relative; z-index: 2; min-width: 0; }
+.xeyebrow {
+  display: inline-block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #ffd34d;
+  border: 1px solid rgba(255,211,77,.35); background: rgba(255,211,77,.08); padding: 3px 10px; border-radius: 999px;
+}
+.xtitle {
+  margin: .55rem 0 0; font-family: 'Rajdhani', 'Inter', sans-serif; font-weight: 700; line-height: 1;
+  font-size: clamp(2rem, 8.5vw, 3.5rem);
+  background: linear-gradient(100deg, #fff 0%, #ffe9a8 22%, #39ff88 50%, #ffe9a8 78%, #fff 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgba(57,255,136,.28)); animation: xshimmer 7s linear infinite;
+}
+.xsub { margin: 6px 0 0; color: #fff; font-family: 'Rajdhani', 'Inter', sans-serif; font-weight: 600; font-size: clamp(1.05rem, 4.2vw, 1.5rem); letter-spacing: .02em; }
+.xacc { color: #00f5ff; }
+.xnote { margin: 8px 0 0; color: #a1a1aa; font-size: .78rem; }
+.xtrees { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.xtree { height: 128px; width: auto; filter: drop-shadow(0 0 14px rgba(57,255,136,.30)); }
+.xtree2 { display: none; }
+@media (min-width: 640px) { .xtree1 { height: 168px; } .xtree2 { display: block; height: 112px; opacity: .92; } .xnote { font-size: .85rem; } }
+@media (min-width: 900px) { .xtrees { margin-right: 40px; gap: 10px; } }
+.xb { animation: xtw 2s ease-in-out infinite; }
+.xb:nth-of-type(3n+1) { animation-delay: 0s; }
+.xb:nth-of-type(3n+2) { animation-delay: .6s; }
+.xb:nth-of-type(3n) { animation-delay: 1.2s; }
+.xstar { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 5px #ffd34d); animation: xstar 2.4s ease-in-out infinite; }
+.xsnow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.xs { position: absolute; top: -8px; border-radius: 50%; background: rgba(255,255,255,.85); animation: xfall linear infinite; }
+.xs:nth-child(1){left:4%;width:3px;height:3px;animation-duration:9s;animation-delay:-0s}
+.xs:nth-child(2){left:10%;width:3px;height:3px;animation-duration:12s;animation-delay:-3s}
+.xs:nth-child(3){left:17%;width:5px;height:5px;animation-duration:8s;animation-delay:-6s}
+.xs:nth-child(4){left:23%;width:3px;height:3px;animation-duration:11s;animation-delay:-1s}
+.xs:nth-child(5){left:31%;width:3px;height:3px;animation-duration:10s;animation-delay:-8s}
+.xs:nth-child(6){left:38%;width:5px;height:5px;animation-duration:13s;animation-delay:-4s}
+.xs:nth-child(7){left:45%;width:3px;height:3px;animation-duration:9s;animation-delay:-10s}
+.xs:nth-child(8){left:52%;width:3px;height:3px;animation-duration:12s;animation-delay:-2s}
+.xs:nth-child(9){left:58%;width:5px;height:5px;animation-duration:8s;animation-delay:-7s}
+.xs:nth-child(10){left:64%;width:3px;height:3px;animation-duration:10s;animation-delay:-5s}
+.xs:nth-child(11){left:71%;width:3px;height:3px;animation-duration:11s;animation-delay:-9s}
+.xs:nth-child(12){left:77%;width:5px;height:5px;animation-duration:9s;animation-delay:-0s}
+.xs:nth-child(13){left:83%;width:3px;height:3px;animation-duration:13s;animation-delay:-6s}
+.xs:nth-child(14){left:89%;width:3px;height:3px;animation-duration:8s;animation-delay:-3s}
+.xs:nth-child(15){left:94%;width:5px;height:5px;animation-duration:12s;animation-delay:-11s}
+.xs:nth-child(16){left:98%;width:3px;height:3px;animation-duration:10s;animation-delay:-8s}
+@media (max-width: 639px) { .xs:nth-child(n+9) { display: none; } }
+@keyframes xfall {
+  0% { transform: translate3d(0,-10px,0); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translate3d(18px,200px,0); opacity: .15; }
+}
+@keyframes xtw { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes xstar { 0%,100% { transform: scale(.92); opacity: .85; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes xshimmer { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
+@media (prefers-reduced-motion: reduce) {
+  .xb, .xstar, .xs, .xtitle { animation: none; }
+  .xs { display: none; }
+}
+/* ===== fin banner de Navidad ===== */
