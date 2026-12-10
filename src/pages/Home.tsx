@@ -4,6 +4,7 @@ import CategoryCard from '../components/CategoryCard'
 import ProductGrid from '../components/ProductGrid'
 import Pagination from '../components/Pagination'
 import { matchesSearch } from '../utils/search'
+import ChristmasGreeting from '../components/ChristmasGreeting'
 import PromoBanner from '../components/PromoBanner'
 import FeaturedCarousel from '../components/FeaturedCarousel'
 import Footer from '../components/Footer'
@@ -139,7 +140,12 @@ export default function Home() {
     <div className="min-h-screen flex flex-col">
       <Header onSearch={setSearch} cartCount={cart.count} onOpenCart={() => setCartOpen(true)} />
       <main className="flex-1">
-        {!search && <PromoBanner />}
+        {!search && (
+          <>
+            <ChristmasGreeting />
+            <PromoBanner />
+          </>
+        )}
 
         {error && (
           <div className="max-w-6xl mx-auto px-5 mt-8">

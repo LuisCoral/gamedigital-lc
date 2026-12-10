@@ -30,6 +30,22 @@ html {
   0%, 100% { box-shadow: 0 0 14px rgba(228, 0, 15, 0.35); }
   50% { box-shadow: 0 0 26px rgba(228, 0, 15, 0.65); }
 }
+/* Luces navideñas del saludo: tres colores intercalados que titilan suave */
+.xmas-lights {
+  background-image:
+    radial-gradient(circle at 50% 50%, #ff4d5a 0 2px, transparent 2.6px),
+    radial-gradient(circle at 50% 50%, #39ff88 0 2px, transparent 2.6px),
+    radial-gradient(circle at 50% 50%, #ffd34d 0 2px, transparent 2.6px);
+  background-size: 48px 8px;
+  background-position: 0 0, 16px 0, 32px 0;
+  background-repeat: repeat-x;
+  animation: xmas-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
 .promo-marquee { animation: promo-marquee 28s linear infinite; }
 .promo-shine { animation: promo-shine 4.5s ease-in-out infinite; }
 .promo-pulse { animation: promo-pulse 1.8s ease-in-out infinite; }
@@ -39,5 +55,5 @@ html {
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .promo-marquee, .promo-shine, .promo-pulse, .promo-glow { animation: none; }
+  .promo-marquee, .promo-shine, .promo-pulse, .promo-glow, .xmas-lights { animation: none; }
 }
