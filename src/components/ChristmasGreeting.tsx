@@ -41,8 +41,8 @@ export default function ChristmasGreeting() {
         <div className="xsnow" aria-hidden="true"><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span><span className="xs"></span></div>
         <div className="xcontent">
         <span className="xeyebrow">✦ Navidad 2026</span>
-        <p className="xtitle">¡Feliz Navidad!</p>
-        <p className="xsub">les desea GAMEDIGITAL<span className="xacc">_LC</span></p>
+        <p className="xtitle">¡Feliz Navidad, Alejo!</p>
+        <p className="xsub">te desea GAMEDIGITAL<span className="xacc">_LC</span></p>
         <p className="xnote">Gracias por un año increíble de juegos 🎮</p>
         </div>
         <div className="xtrees"><svg className="xtree xtree2" viewBox="0 0 160 196" aria-hidden="true">
