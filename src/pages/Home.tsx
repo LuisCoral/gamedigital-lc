@@ -4,7 +4,6 @@ import CategoryCard from '../components/CategoryCard'
 import ProductGrid from '../components/ProductGrid'
 import Pagination from '../components/Pagination'
 import { matchesSearch } from '../utils/search'
-import ChristmasGreeting from '../components/ChristmasGreeting'
 import PromoBanner from '../components/PromoBanner'
 import FeaturedCarousel from '../components/FeaturedCarousel'
 import Footer from '../components/Footer'
@@ -142,7 +141,6 @@ export default function Home() {
       <main className="flex-1">
         {!search && (
           <>
-            <ChristmasGreeting />
             <PromoBanner />
           </>
         )}
