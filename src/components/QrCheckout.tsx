@@ -24,6 +24,47 @@ interface Props {
 const inputCls =
   'w-full bg-bg border border-white/10 rounded-lg px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-neon-cyan/60'
 
+/** Copia al portapapeles; si el navegador no deja (iPhone viejo, página sin https), usa el método antiguo. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    try {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+      document.body.appendChild(ta)
+      ta.select()
+      ta.setSelectionRange(0, text.length)
+      const ok = document.execCommand('copy')
+      document.body.removeChild(ta)
+      return ok
+    } catch {
+      return false
+    }
+  }
+}
+
+/** Botón grande con texto: el cliente copia la llave y la pega en su app del banco. */
+function CopyKeyButton({ text }: { text: string }) {
+  const [state, setState] = useState<'idle' | 'ok' | 'fail'>('idle')
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        setState((await copyText(text)) ? 'ok' : 'fail')
+        setTimeout(() => setState('idle'), 2200)
+      }}
+      className="w-full flex items-center justify-center gap-2 rounded-full border border-neon-cyan/60 bg-neon-cyan/10 py-3 text-base sm:text-sm font-semibold text-neon-cyan hover:bg-neon-cyan/20 transition"
+    >
+      {state === 'ok' ? <Check className="w-4 h-4 text-neon-green" /> : <Copy className="w-4 h-4" />}
+      {state === 'ok' ? '¡Llave copiada! Ya puedes pegarla' : state === 'fail' ? 'No se pudo copiar: mantén presionada la llave' : 'Copiar llave'}
+    </button>
+  )
+}
+
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [done, setDone] = useState(false)
   return (
@@ -31,12 +72,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       type="button"
       aria-label={label}
       onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text)
+        if (await copyText(text)) {
           setDone(true)
           setTimeout(() => setDone(false), 1500)
-        } catch {
-          /* el navegador no permitió copiar */
         }
       }}
       className="p-2.5 -m-1 text-text-secondary hover:text-neon-cyan shrink-0"
@@ -188,38 +226,48 @@ export default function QrCheckout({ items, onClose, onDone }: Props) {
                 <p className="text-xs text-text-secondary mt-1">Escribe este valor exacto al pagar.</p>
               </div>
 
-              <div className="flex flex-col items-center gap-3">
-                {!qrFailed ? (
-                  <img
-                    src={cfg.image}
-                    alt="Código QR para pagar"
-                    width={224}
-                    height={224}
-                    onError={() => setQrFailed(true)}
-                    className="w-56 h-56 object-contain rounded-xl bg-white p-2"
-                  />
-                ) : (
-                  <p className="text-sm text-text-secondary text-center">
-                    No pudimos cargar el QR. Paga con la llave de abajo o escríbenos por WhatsApp.
-                  </p>
-                )}
+              <div className="flex flex-col gap-3">
+                <p className="text-sm font-semibold text-center">Paga con tu llave Bre-B</p>
                 {cfg.key && (
-                  <div className="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[11px] text-text-secondary">Llave Bre-B{cfg.holder ? ` · ${cfg.holder}` : ''}</p>
-                      <p className="font-semibold break-all">{cfg.key}</p>
+                  <div className="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 flex flex-col gap-3">
+                    <div className="text-center min-w-0">
+                      <p className="text-[11px] text-text-secondary">Llave Bre-B{cfg.holder ? ` · a nombre de ${cfg.holder}` : ''}</p>
+                      <p className="font-semibold break-all select-all">{cfg.key}</p>
                     </div>
-                    <CopyButton text={cfg.key} label="Copiar llave" />
+                    <CopyKeyButton text={cfg.key} />
                   </div>
                 )}
+
+                <div className="flex flex-col items-center gap-2 mt-2">
+                  <p className="text-xs text-text-secondary text-center">¿Prefieres QR? Escanéalo con la app de tu banco desde otro dispositivo.</p>
+                  {!qrFailed ? (
+                    <img
+                      src={cfg.image}
+                      alt="Código QR para pagar"
+                      width={224}
+                      height={224}
+                      onError={() => setQrFailed(true)}
+                      className="w-56 h-56 object-contain rounded-xl bg-white p-2"
+                    />
+                  ) : (
+                    <p className="text-sm text-text-secondary text-center">
+                      No pudimos cargar el QR. Paga con la llave de arriba o escríbenos por WhatsApp.
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <ol className="text-sm text-text-secondary list-decimal pl-5 flex flex-col gap-1.5">
-                <li>Abre Nequi, Daviplata o la app de tu banco.</li>
-                <li>Elige pagar con <b className="text-text-primary">QR</b> o con <b className="text-text-primary">llave Bre-B</b>.</li>
-                <li>Escanea el código (o pega la llave) y escribe el valor exacto.</li>
-                <li>Cuando el pago salga aprobado, vuelve y pulsa el botón verde.</li>
-              </ol>
+              <div className="rounded-xl border border-neon-cyan/30 bg-neon-cyan/5 p-4">
+                <p className="text-sm font-semibold mb-2">Cómo pagar, paso a paso</p>
+                <ol className="text-sm text-text-secondary list-decimal pl-5 flex flex-col gap-1.5">
+                  <li>Toca <b className="text-text-primary">Copiar llave</b> (queda guardada para pegarla).</li>
+                  <li>Abre <b className="text-text-primary">Nequi, Daviplata o la app de tu banco</b> y elige <b className="text-text-primary">pagar con llave Bre-B</b>.</li>
+                  <li>Pega la llave y escribe el <b className="text-text-primary">valor exacto</b>: {formatPrice(order.total)}.</li>
+                  <li>Revisa que el nombre sea <b className="text-text-primary">{cfg.holder || 'el de la tienda'}</b> y confirma el pago.</li>
+                  <li>Cuando salga aprobado, vuelve aquí y pulsa el botón verde.</li>
+                </ol>
+                <p className="text-[11px] text-text-secondary mt-2">También puedes pagar con el QR: escanéalo con la cámara de tu app desde otro celular o computador.</p>
+              </div>
 
               {error && <p className="text-sm text-neon-magenta">{error}</p>}
 
