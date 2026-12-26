@@ -53,7 +53,15 @@ export default function Footer() {
 
       <div className="border-t border-white/5 py-4">
         <p className="text-center text-[11px] text-text-secondary">
-          Developed by Electronics and Telecommunications Engineer Luis Coral
+          Desarrollado por{' '}
+          <a
+            href="https://corapps.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-text-primary hover:text-neon-cyan underline-offset-2 hover:underline transition-colors"
+          >
+            CorApps
+          </a>
         </p>
       </div>
     </footer>
