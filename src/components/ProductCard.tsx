@@ -23,7 +23,9 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
       className="group bg-surface border border-white/10 hover:border-white/20 rounded-lg overflow-hidden flex flex-col transition-colors cursor-pointer"
     >
       <div
-        className="relative h-52 sm:h-56 flex items-center justify-center overflow-hidden"
+        className={`relative flex items-center justify-center overflow-hidden ${
+          product.platform === 'PC' ? 'aspect-[2/3]' : 'h-52 sm:h-56'
+        }`}
         style={{
           background: `linear-gradient(160deg, ${accent}22 0%, #0D0D0D 70%)`,
         }}
@@ -34,7 +36,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
             alt={product.name}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-contain"
+            className={`w-full h-full ${product.platform === 'PC' ? 'object-cover' : 'object-contain'}`}
           />
         ) : (
           <Icon
