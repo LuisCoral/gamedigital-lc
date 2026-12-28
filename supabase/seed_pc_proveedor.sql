@@ -2,13 +2,13 @@
 -- GAMEDIGITAL_LC · Juegos de PC de ejemplo (precios base del proveedor)
 -- REQUISITO: haber corrido antes supabase/migration_pc.sql
 -- Cómo usarlo: Supabase > SQL Editor > New query. Pega UN bloque a la vez y dale Run.
--- Cambia el valor "4000" (pesos por dólar) si quieres otra tasa; los precios se
+-- Precio = precio del proveedor x 1.8 (ganas 80%) y luego a pesos a 4000 por dólar. Cambia "4000" o "1.8" si quieres; los precios se
 -- redondean a miles. Las imágenes se enlazan desde la página del proveedor; si
 -- alguna deja de verse, súbela de nuevo desde el panel admin.
 -- ============================================================
 
 -- ===== BLOQUE 1 =====
-with tasa as (select 4000::numeric as cop_por_usd),
+with tasa as (select 4000::numeric as cop_por_usd, 1.8::numeric as margen),
 v(name, slug, category, description, image_url, usd, usd_antes, es_offline, orden) as (
 values
   ('007 First Light', '007-first-light-pc', 'Acción', 'Juego para PC. Cuenta offline.', 'https://zeroxgames.gg/wp-content/uploads/2025/12/007-First-Light-2-430x645.webp', 4.9, 6.9, true, 1),
@@ -26,17 +26,17 @@ insert into public.products
   (name, slug, platform, categories, description, image_url, price, old_price, discount,
    price_offline, price_online, position, featured, available)
 select v.name, v.slug, 'PC', array[v.category], v.description, v.image_url,
-  greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000),
-  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000),
+  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   case when v.usd_antes::numeric is not null and v.usd_antes::numeric > v.usd::numeric then round((1 - v.usd::numeric / v.usd_antes::numeric) * 100) end,
-  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
-  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
+  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   (select coalesce(max(position), 0) from public.products) + v.orden, false, true
 from v, tasa t
 on conflict (slug) do nothing;
 
 -- ===== BLOQUE 2 =====
-with tasa as (select 4000::numeric as cop_por_usd),
+with tasa as (select 4000::numeric as cop_por_usd, 1.8::numeric as margen),
 v(name, slug, category, description, image_url, usd, usd_antes, es_offline, orden) as (
 values
   ('Assassins Creed Shadows Premium Edition', 'assassins-creed-shadows-premium-edition-pc', 'Mundo abierto', 'Juego para PC. Cuenta offline.', 'https://zeroxgames.gg/wp-content/uploads/2025/11/AC-SHADOWS-430x645.webp', 7.9, 10.9, true, 11),
@@ -54,17 +54,17 @@ insert into public.products
   (name, slug, platform, categories, description, image_url, price, old_price, discount,
    price_offline, price_online, position, featured, available)
 select v.name, v.slug, 'PC', array[v.category], v.description, v.image_url,
-  greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000),
-  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000),
+  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   case when v.usd_antes::numeric is not null and v.usd_antes::numeric > v.usd::numeric then round((1 - v.usd::numeric / v.usd_antes::numeric) * 100) end,
-  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
-  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
+  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   (select coalesce(max(position), 0) from public.products) + v.orden, false, true
 from v, tasa t
 on conflict (slug) do nothing;
 
 -- ===== BLOQUE 3 =====
-with tasa as (select 4000::numeric as cop_por_usd),
+with tasa as (select 4000::numeric as cop_por_usd, 1.8::numeric as margen),
 v(name, slug, category, description, image_url, usd, usd_antes, es_offline, orden) as (
 values
   ('Battlefield 6', 'battlefield-6-pc', 'Disparos (Shooter)', 'Juego para PC. Cuenta online.', 'https://zeroxgames.gg/wp-content/uploads/2025/10/Battlefield-6-2-430x645.webp', 29.9, 69.99, false, 21),
@@ -81,11 +81,11 @@ insert into public.products
   (name, slug, platform, categories, description, image_url, price, old_price, discount,
    price_offline, price_online, position, featured, available)
 select v.name, v.slug, 'PC', array[v.category], v.description, v.image_url,
-  greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000),
-  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000),
+  case when v.usd_antes::numeric is not null then greatest(round(v.usd_antes::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   case when v.usd_antes::numeric is not null and v.usd_antes::numeric > v.usd::numeric then round((1 - v.usd::numeric / v.usd_antes::numeric) * 100) end,
-  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
-  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd / 1000) * 1000, 2000) end,
+  case when v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
+  case when not v.es_offline then greatest(round(v.usd::numeric * t.cop_por_usd * t.margen / 1000) * 1000, 2000) end,
   (select coalesce(max(position), 0) from public.products) + v.orden, false, true
 from v, tasa t
 on conflict (slug) do nothing;
