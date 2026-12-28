@@ -169,7 +169,7 @@ export default function Home() {
         {!search && (
         <section className="max-w-6xl mx-auto px-5 py-14">
           <h2 className="font-display font-bold text-2xl mb-6">Elige tu plataforma</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
             {PLATFORMS.map((platform) => (
               <CategoryCard
                 key={platform}

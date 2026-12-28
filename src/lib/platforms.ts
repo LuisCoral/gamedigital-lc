@@ -1,4 +1,4 @@
-import { Gamepad2, Joystick, MonitorSmartphone, type LucideIcon } from 'lucide-react'
+import { Gamepad2, Joystick, Monitor, MonitorSmartphone, type LucideIcon } from 'lucide-react'
 import type { Platform } from './types'
 
 const logoUrl = (file: string) => `${import.meta.env.BASE_URL}platforms/${file}`
@@ -45,6 +45,14 @@ export const PLATFORM_META: Record<Platform, PlatformMeta> = {
     logo: logoUrl('switch2.webp'),
     logoBg: '#d2050a',
   },
+  PC: {
+    label: 'Juegos de PC',
+    shortLabel: 'PC',
+    accent: '#A855F7', // morado, distingue PC de las consolas
+    icon: Monitor,
+    logo: logoUrl('pc.webp'),
+    logoBg: '#111827',
+  },
 }
 
-export const PLATFORMS: Platform[] = ['PS4', 'PS5', 'Nintendo', 'Switch2']
+export const PLATFORMS: Platform[] = ['PS4', 'PS5', 'Nintendo', 'Switch2', 'PC']

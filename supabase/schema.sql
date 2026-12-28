@@ -77,3 +77,7 @@ create policy "Authenticated can delete products"
   for delete
   to authenticated
   using (true);
+
+-- Juegos de PC (ver migration_pc.sql)
+alter table public.products drop constraint if exists products_platform_check;
+alter table public.products add constraint products_platform_check check (platform in ('PS4', 'PS5', 'Nintendo', 'Switch2', 'PC'));

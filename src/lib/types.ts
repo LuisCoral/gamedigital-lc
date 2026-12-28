@@ -1,4 +1,4 @@
-export type Platform = 'PS4' | 'PS5' | 'Nintendo' | 'Switch2'
+export type Platform = 'PS4' | 'PS5' | 'Nintendo' | 'Switch2' | 'PC'
 export type AccountType = 'principal' | 'secundaria'
 
 export interface Product {

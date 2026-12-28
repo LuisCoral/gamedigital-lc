@@ -15,7 +15,7 @@ export default function Hero() {
       />
 
       <div className="relative max-w-6xl mx-auto px-5 py-20 md:py-28">
-        <p className="text-neon-cyan text-sm font-medium mb-4">PS4 · PS5 · Nintendo</p>
+        <p className="text-neon-cyan text-sm font-medium mb-4">PS4 · PS5 · Nintendo · PC</p>
         <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl leading-[1.05] max-w-2xl">
           Los juegos que buscas, al precio que esperas.
         </h1>
