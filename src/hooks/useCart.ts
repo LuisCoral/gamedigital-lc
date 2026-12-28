@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { AccountType, Product } from '../lib/types'
-import { lowestPrice } from '../utils/pricing'
+import { lowestPrice, unitPriceFor } from '../utils/pricing'
 
 export interface CartItem {
   product: Product
@@ -23,10 +23,7 @@ function loadCart(): CartItem[] {
 }
 
 export function getUnitPrice(item: CartItem): number {
-  if (item.accountType === 'secundaria' && item.product.priceSecondary) {
-    return item.product.priceSecondary
-  }
-  return item.product.price
+  return unitPriceFor(item.product, item.accountType)
 }
 
 function sameLine(a: CartItem, productId: string, accountType: AccountType) {

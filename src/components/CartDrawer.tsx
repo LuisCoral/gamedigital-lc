@@ -5,6 +5,7 @@ import QrCheckout from './QrCheckout'
 import type { AccountType } from '../lib/types'
 import { type CartItem, getUnitPrice } from '../hooks/useCart'
 import { formatPrice } from '../utils/formatPrice'
+import { ACCOUNT_LABEL } from '../utils/pricing'
 import { buildCartWhatsAppMessage, buildWhatsAppLink } from '../utils/whatsapp'
 
 interface CartDrawerProps {
@@ -17,10 +18,6 @@ interface CartDrawerProps {
   onClear: () => void
 }
 
-const ACCOUNT_LABEL: Record<AccountType, string> = {
-  principal: 'Cuenta principal',
-  secundaria: 'Cuenta secundaria',
-}
 
 export default function CartDrawer({
   open,

@@ -3,25 +3,20 @@ import type { AccountType, Product } from '../lib/types'
 import type { CartItem } from '../hooks/useCart'
 import { getUnitPrice } from '../hooks/useCart'
 import { formatPrice } from './formatPrice'
+import { ACCOUNT_LABEL, unitPriceFor } from './pricing'
 
 export function buildWhatsAppLink(message: string): string {
   const encoded = encodeURIComponent(message)
   return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encoded}`
 }
 
-const ACCOUNT_LABEL: Record<AccountType, string> = {
-  principal: 'Cuenta principal',
-  secundaria: 'Cuenta secundaria',
-}
 
 export function buildProductWhatsAppMessage(
   product: Product,
   accountType: AccountType = 'principal',
   quantity = 1,
 ): string {
-  const price = accountType === 'secundaria' && product.priceSecondary
-    ? product.priceSecondary
-    : product.price
+  const price = unitPriceFor(product, accountType)
 
   return `Hola, estoy interesado en *${product.name}* (${product.platform} · ${ACCOUNT_LABEL[accountType]}) x${quantity} — ${formatPrice(
     price * quantity,

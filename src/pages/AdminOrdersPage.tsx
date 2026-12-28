@@ -1,3 +1,5 @@
+import { ACCOUNT_LABEL } from '../utils/pricing'
+import type { AccountType } from '../lib/types'
 import { useCallback, useEffect, useState } from 'react'
 import { MessageCircle, RefreshCw } from 'lucide-react'
 import AdminLayout from '../components/admin/AdminLayout'
@@ -148,7 +150,7 @@ export default function AdminOrdersPage() {
                 <li key={i.id} className="flex justify-between gap-3">
                   <span>
                     {i.product_name}
-                    <span className="text-text-secondary text-xs"> · {i.platform} · {i.account_type} x{i.quantity}</span>
+                    <span className="text-text-secondary text-xs"> · {i.platform} · {ACCOUNT_LABEL[i.account_type as AccountType] ?? i.account_type} x{i.quantity}</span>
                   </span>
                   <span className="text-xs text-text-secondary shrink-0">{formatPrice(Number(i.unit_price) * i.quantity)}</span>
                 </li>

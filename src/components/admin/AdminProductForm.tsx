@@ -36,6 +36,10 @@ export default function AdminProductForm({
   const [oldPrice, setOldPrice] = useState(product?.oldPrice?.toString() ?? '')
   const [discount, setDiscount] = useState(product?.discount?.toString() ?? '')
   const [priceSecondary, setPriceSecondary] = useState(product?.priceSecondary?.toString() ?? '')
+  const [priceOffline, setPriceOffline] = useState(product?.priceOffline?.toString() ?? '')
+  const [priceKey, setPriceKey] = useState(product?.priceKey?.toString() ?? '')
+  const [priceOnline, setPriceOnline] = useState(product?.priceOnline?.toString() ?? '')
+  const isPC = platform === 'PC'
   const [position, setPosition] = useState(product?.position ?? nextPosition)
   const [featured, setFeatured] = useState(product?.featured ?? false)
   const [available, setAvailable] = useState(product?.available ?? true)
@@ -65,8 +69,9 @@ export default function AdminProductForm({
     e.preventDefault()
     setError(null)
 
-    if (!name || !slug || !price) {
-      setError('Nombre, slug y precio son obligatorios.')
+    const pcPrices = [priceOffline, priceKey, priceOnline].filter(Boolean).map(Number)
+    if (!name || !slug || (isPC ? pcPrices.length === 0 : !price)) {
+      setError(isPC ? 'Nombre, slug y al menos un precio (offline, key u online) son obligatorios.' : 'Nombre, slug y precio son obligatorios.')
       return
     }
 
@@ -78,10 +83,13 @@ export default function AdminProductForm({
       categories: selectedCategories,
       description,
       imageUrl,
-      price: Number(price),
+      price: isPC ? Math.min(...pcPrices) : Number(price),
       oldPrice: oldPrice ? Number(oldPrice) : undefined,
       discount: discount ? Number(discount) : undefined,
-      priceSecondary: priceSecondary ? Number(priceSecondary) : undefined,
+      priceSecondary: !isPC && priceSecondary ? Number(priceSecondary) : undefined,
+      priceOffline: isPC && priceOffline ? Number(priceOffline) : undefined,
+      priceKey: isPC && priceKey ? Number(priceKey) : undefined,
+      priceOnline: isPC && priceOnline ? Number(priceOnline) : undefined,
       position: Number(position),
       featured,
       available,
@@ -245,14 +253,14 @@ export default function AdminProductForm({
           </div>
 
           <div className="grid grid-cols-3 gap-3 sm:col-span-2">
-            <div className="flex flex-col gap-1.5">
+            <div className={`flex flex-col gap-1.5 ${isPC ? 'hidden' : ''}`}>
               <label className="text-xs text-text-secondary">Precio</label>
               <input
                 type="number"
                 min="0"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                required
+                required={!isPC}
                 className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-neon-cyan/50"
               />
             </div>
@@ -279,6 +287,33 @@ export default function AdminProductForm({
             </div>
           </div>
 
+
+          {platform === 'PC' ? (
+            <div className="flex flex-col gap-2 border-t border-white/10 pt-3 sm:col-span-2">
+              <p className="text-xs text-text-secondary">
+                Precios del juego de PC. Llena solo las opciones que vendes (al menos una).
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {([
+                  ['Cuenta offline', priceOffline, setPriceOffline],
+                  ['Key', priceKey, setPriceKey],
+                  ['Cuenta online', priceOnline, setPriceOnline],
+                ] as const).map(([label, value, setValue]) => (
+                  <div key={label} className="flex flex-col gap-1.5">
+                    <label className="text-xs text-text-secondary">{label}</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={value}
+                      onChange={(e) => setValue(e.target.value)}
+                      placeholder="No la vendo"
+                      className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-neon-cyan/50"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
           <div className="flex flex-col gap-1.5 border-t border-white/10 pt-3 sm:col-span-2">
             <label className="text-xs text-text-secondary">
               Precio cuenta secundaria (opcional)
@@ -295,6 +330,7 @@ export default function AdminProductForm({
               Si lo llenas, el cliente podrá elegir entre cuenta principal y cuenta secundaria en la página del juego.
             </p>
           </div>
+          )}
 
           <div className="flex items-center gap-6 sm:col-span-2">
             <label className="flex items-center gap-2 text-sm cursor-pointer">

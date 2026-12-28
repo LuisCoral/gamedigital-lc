@@ -56,7 +56,7 @@ begin
   for r in select * from public.order_items where order_id = new.id order by product_name loop
     v_rows := v_rows || '<tr><td style="padding:10px 0;border-bottom:1px solid #2a2a2a;color:#ffffff;font-size:14px">'
       || public.html_esc(r.product_name) || '<br><span style="color:#a1a1aa;font-size:12px">'
-      || public.html_esc(coalesce(r.platform, '')) || ' · Cuenta ' || public.html_esc(r.account_type) || ' · x' || r.quantity
+      || public.html_esc(coalesce(r.platform, '')) || ' · ' || public.html_esc(case r.account_type when 'key' then 'Key' when 'offline' then 'Cuenta offline' when 'online' then 'Cuenta online' else 'Cuenta ' || r.account_type end) || ' · x' || r.quantity
       || '</span></td><td align="right" style="padding:10px 0;border-bottom:1px solid #2a2a2a;color:#ffffff;font-size:14px;white-space:nowrap">'
       || public.money_cop(r.unit_price * r.quantity) || '</td></tr>';
   end loop;

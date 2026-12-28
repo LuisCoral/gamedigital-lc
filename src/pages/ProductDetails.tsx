@@ -10,7 +10,7 @@ import { useCart } from '../hooks/useCart'
 import { PLATFORM_META } from '../lib/platforms'
 import type { AccountType } from '../lib/types'
 import { formatPrice } from '../utils/formatPrice'
-import { lowestPrice } from '../utils/pricing'
+import { accountOptions, lowestPrice, unitPriceFor } from '../utils/pricing'
 import { buildProductWhatsAppMessage, buildWhatsAppLink } from '../utils/whatsapp'
 
 export default function ProductDetails() {
@@ -61,9 +61,8 @@ export default function ProductDetails() {
   const meta = PLATFORM_META[product.platform]
   const accent = meta.accent
   const Icon = meta.icon
-  const hasSecondary = !!product.priceSecondary
-  const unitPrice =
-    accountType === 'secundaria' && product.priceSecondary ? product.priceSecondary : product.price
+  const options = accountOptions(product)
+  const unitPrice = unitPriceFor(product, accountType)
 
   function handleAddToCart() {
     if (!product) return
@@ -126,40 +125,25 @@ export default function ProductDetails() {
             </p>
 
             <div className="flex flex-col gap-2 mb-6">
-              <span className="text-xs text-text-secondary">Tipo de cuenta</span>
+              <span className="text-xs text-text-secondary">{product.platform === 'PC' ? 'Elige cómo quieres tu juego' : 'Tipo de cuenta'}</span>
               <div className="flex flex-col sm:flex-row gap-3">
-                {hasSecondary && (
+                {options.map((o) => (
                   <button
+                    key={o.type}
                     onClick={() => {
                       accountTouched.current = true
-                      setAccountType('secundaria')
+                      setAccountType(o.type)
                     }}
                     className={`flex-1 text-left border rounded-xl px-4 py-3 transition-colors ${
-                      accountType === 'secundaria'
+                      accountType === o.type
                         ? 'border-neon-cyan bg-neon-cyan/5'
                         : 'border-white/10 hover:border-white/25'
                     }`}
                   >
-                    <p className="text-sm font-medium">Cuenta secundaria</p>
-                    <p className="text-base font-semibold mt-2">
-                      {formatPrice(product.priceSecondary!)}
-                    </p>
+                    <p className="text-sm font-medium">{o.label}</p>
+                    <p className="text-base font-semibold mt-2">{formatPrice(o.price)}</p>
                   </button>
-                )}
-                <button
-                  onClick={() => {
-                    accountTouched.current = true
-                    setAccountType('principal')
-                  }}
-                  className={`flex-1 text-left border rounded-xl px-4 py-3 transition-colors ${
-                    accountType === 'principal'
-                      ? 'border-neon-cyan bg-neon-cyan/5'
-                      : 'border-white/10 hover:border-white/25'
-                  }`}
-                >
-                  <p className="text-sm font-medium">Cuenta principal</p>
-                  <p className="text-base font-semibold mt-2">{formatPrice(product.price)}</p>
-                </button>
+                ))}
               </div>
             </div>
 

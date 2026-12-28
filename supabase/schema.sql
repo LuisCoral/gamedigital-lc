@@ -81,3 +81,6 @@ create policy "Authenticated can delete products"
 -- Juegos de PC (ver migration_pc.sql)
 alter table public.products drop constraint if exists products_platform_check;
 alter table public.products add constraint products_platform_check check (platform in ('PS4', 'PS5', 'Nintendo', 'Switch2', 'PC'));
+
+-- Juegos de PC: precios por tipo (ver migration_pc.sql)
+alter table public.products add column if not exists price_offline numeric(12, 2), add column if not exists price_key numeric(12, 2), add column if not exists price_online numeric(12, 2);

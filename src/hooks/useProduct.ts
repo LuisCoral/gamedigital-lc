@@ -14,6 +14,9 @@ interface ProductRow {
   old_price: number | null
   discount: number | null
   price_secondary: number | null
+  price_offline?: number | null
+  price_key?: number | null
+  price_online?: number | null
   position: number
   featured: boolean
   available: boolean
@@ -32,6 +35,9 @@ function mapRow(row: ProductRow): Product {
     oldPrice: row.old_price ? Number(row.old_price) : undefined,
     discount: row.discount ? Number(row.discount) : undefined,
     priceSecondary: row.price_secondary ? Number(row.price_secondary) : undefined,
+    priceOffline: row.price_offline ? Number(row.price_offline) : undefined,
+    priceKey: row.price_key ? Number(row.price_key) : undefined,
+    priceOnline: row.price_online ? Number(row.price_online) : undefined,
     position: row.position,
     featured: row.featured,
     available: row.available,

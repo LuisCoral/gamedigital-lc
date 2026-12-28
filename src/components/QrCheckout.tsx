@@ -4,6 +4,7 @@ import { Check, CheckCircle2, Copy, Loader2, MessageCircle, QrCode, X } from 'lu
 import { STORE_CONFIG } from '../config/store'
 import { type CartItem, getUnitPrice } from '../hooks/useCart'
 import { formatPrice } from '../utils/formatPrice'
+import { ACCOUNT_LABEL } from '../utils/pricing'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import {
   clearPending,
@@ -174,7 +175,7 @@ export default function QrCheckout({ items, onClose, onDone }: Props) {
                 {items.map((i) => (
                   <div key={`${i.product.id}-${i.accountType}`} className="flex justify-between gap-3 py-0.5">
                     <span className="text-text-secondary truncate">
-                      {i.product.name} · {i.accountType === 'secundaria' ? 'Secundaria' : 'Principal'} x{i.quantity}
+                      {i.product.name} · {ACCOUNT_LABEL[i.accountType]} x{i.quantity}
                     </span>
                     <span className="shrink-0">{formatPrice(getUnitPrice(i) * i.quantity)}</span>
                   </div>

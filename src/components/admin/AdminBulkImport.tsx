@@ -30,6 +30,11 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
   const [platform, setPlatform] = useState<Platform>('Nintendo')
   const [price, setPrice] = useState('80000')
   const [priceSecondary, setPriceSecondary] = useState('60000')
+  const [priceOffline, setPriceOffline] = useState('')
+  const [priceKey, setPriceKey] = useState('')
+  const [priceOnline, setPriceOnline] = useState('')
+  const isPC = platform === 'PC'
+  const pcPrices = [priceOffline, priceKey, priceOnline].filter(Boolean).map(Number)
   const [rows, setRows] = useState<Row[]>([])
   const [running, setRunning] = useState(false)
   const [finished, setFinished] = useState(false)
@@ -57,7 +62,7 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
   }
 
   async function start() {
-    if (!price || running || rows.length === 0) return
+    if ((isPC ? pcPrices.length === 0 : !price) || running || rows.length === 0) return
     setRunning(true)
 
     // Crea las categorías que todavía no existan.
@@ -92,8 +97,11 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
         categories: row.categories,
         description: '',
         imageUrl: url,
-        price: Number(price),
-        priceSecondary: priceSecondary ? Number(priceSecondary) : undefined,
+        price: isPC ? Math.min(...pcPrices) : Number(price),
+        priceSecondary: !isPC && priceSecondary ? Number(priceSecondary) : undefined,
+        priceOffline: isPC && priceOffline ? Number(priceOffline) : undefined,
+        priceKey: isPC && priceKey ? Number(priceKey) : undefined,
+        priceOnline: isPC && priceOnline ? Number(priceOnline) : undefined,
         position: position++,
         featured: false,
         available: true,
@@ -141,6 +149,47 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
                 ))}
               </select>
             </div>
+            {isPC ? (
+              <>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs text-text-secondary">Precio cuenta offline</label>
+              <input
+                type="number"
+                min="0"
+                value={priceOffline}
+                disabled={running}
+                placeholder="No la vendo"
+                onChange={(e) => setPriceOffline(e.target.value)}
+                className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm"
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs text-text-secondary">Precio key</label>
+              <input
+                type="number"
+                min="0"
+                value={priceKey}
+                disabled={running}
+                placeholder="No la vendo"
+                onChange={(e) => setPriceKey(e.target.value)}
+                className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm"
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs text-text-secondary">Precio cuenta online</label>
+              <input
+                type="number"
+                min="0"
+                value={priceOnline}
+                disabled={running}
+                placeholder="No la vendo"
+                onChange={(e) => setPriceOnline(e.target.value)}
+                className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm"
+              />
+            </div>
+              </>
+            ) : (
+              <>
             <div className="flex flex-col gap-1.5">
               <label className="text-xs text-text-secondary">Precio cuenta principal</label>
               <input
@@ -163,6 +212,8 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
                 className="bg-bg border border-white/10 rounded-lg px-3 py-2 text-sm"
               />
             </div>
+              </>
+            )}
           </div>
 
           <label className="flex items-center justify-center gap-2 text-sm border border-dashed border-white/20 rounded-lg px-3 py-5 cursor-pointer hover:border-neon-cyan/50 transition-colors">
@@ -220,7 +271,7 @@ export default function AdminBulkImport({ products, nextPosition, onCreate, onCl
         <div className="shrink-0 flex items-center gap-3 px-5 py-3 border-t border-white/10">
           <button
             onClick={start}
-            disabled={running || rows.length === 0 || !price}
+            disabled={running || rows.length === 0 || (isPC ? pcPrices.length === 0 : !price)}
             className="bg-neon-cyan text-bg font-semibold rounded-lg px-5 py-2.5 text-sm hover:brightness-110 disabled:opacity-50 transition"
           >
             {running ? 'Subiendo...' : finished && summary.errores > 0 ? 'Reintentar los que fallaron' : `Subir ${rows.length || ''} juegos`}
